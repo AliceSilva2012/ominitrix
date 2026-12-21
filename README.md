@@ -96,16 +96,9 @@ O núcleo do relógio combina filtros `drop-shadow` com aceleração de hardware
 
 <img width="1437" height="722" alt="image" src="https://github.com/user-attachments/assets/7766fcbc-2b24-49ac-9e00-a7cb29ca94bb" />
 
-### 3. Design Responsivo (Mobile)
-A interface se adapta automaticamente a telas menores com `@media queries`, preservando a proporção do relógio, da projeção holográfica e da tipografia digital.
-
-<img width="720" height="1272" alt="image" src="https://github.com/user-attachments/assets/65335d48-48a2-4c8e-8e37-4861d5f94c74" />
-
 ---
 
 ## 🌎 Teste meu projeto no seu navegador!
-
-> Interface 100% responsiva — teste diretamente no desktop ou no celular:
 
 - **Omnitrix Web:** [VEJA ESTE PROJETO NO SEU NAVEGADOR!](https://alicesilva2012.github.io/ominitrix/)
 
