@@ -47,6 +47,29 @@ Um destaque do desenvolvimento foi a decisão arquitetural de migrar de uma API 
 
 ---
 
+## 🏗️ Arquitetura
+
+Por ser uma aplicação front-end estática hospedada no **GitHub Pages**, toda a arquitetura opera localmente no navegador sem depender de APIs externas:
+
+- **Estrutura & Visor (`index.html`):** define o contêiner principal do relógio, o visor interativo e o painel digital que exibe o nome do alienígena selecionado.
+- **Animações & Estilo (`style.css`):** controla o posicionamento absoluto dos elementos, o efeito de flutuação holográfica (`@keyframes`), o brilho verde com `drop-shadow` otimizado (`will-change` e `translateZ(0)`) e a responsividade via `@media queries`.
+- **Lógica & Catálogo (`script.js` + `img/`):** armazena o array de objetos com os alienígenas e seus respectivos arquivos PNG com canal Alpha, gerenciando os eventos de clique (`addEventListener`) e atualizando o DOM em loop.
+
+---
+
+## 🧠 Fluxo da Arquitetura
+
+```mermaid
+flowchart LR
+    A[👤 Usuário] -->|Clique no visor| B[💻 script.js]
+    B -->|Avança índice em loop| C[(🗂️ Array de Aliens)]
+    C -->|Retorna nome e caminho| D[📁 img/*.png]
+    D -->|Atualiza src e innerText| E[⌚ Visor + Painel Digital]
+    E -->|@keyframes + drop-shadow| F[✨ Projeção Holográfica]
+```
+
+---
+
 ## 🛠️ Tecnologias Utilizadas
 
 - **HTML5:** Estruturação semântica do contêiner principal, visor do relógio e painel digital de informações.
@@ -58,6 +81,25 @@ Um destaque do desenvolvimento foi a decisão arquitetural de migrar de uma API 
   - **Manipulação do DOM:** Atualização em tempo real das propriedades `src` e `innerText` dos elementos HTML.
   - **Estruturas de Dados:** Uso de arrays e objetos (`{ nome: "Chama", imagem: "./img/chama.png" }`) para organizar os heróis.
   - **Eventos:** Gerenciamento de eventos de clique (`addEventListener`) para rotacionar o catálogo em loop.
+
+---
+
+## 📸 Demonstração das Funcionalidades
+
+### 1. Projeção Holográfica & Alternância de Aliens
+Ao clicar no visor do Omnitrix, o catálogo de alienígenas é percorrido em loop, atualizando instantaneamente a imagem PNG com transparência e o nome no painel digital com efeito de flutuação.
+
+<img width="1440" height="731" alt="image" src="https://github.com/user-attachments/assets/17720d9a-2fb3-46ac-9731-6a011ad29a6a" />
+
+### 2. Brilho Pulsante & Painel Digital
+O núcleo do relógio combina filtros `drop-shadow` com aceleração de hardware (`will-change` e `transform: translateZ(0)`) para manter o brilho verde e a tipografia digital fluidos na tela.
+
+<img width="1437" height="722" alt="image" src="https://github.com/user-attachments/assets/7766fcbc-2b24-49ac-9e00-a7cb29ca94bb" />
+
+### 3. Design Responsivo (Mobile)
+A interface se adapta automaticamente a telas menores com `@media queries`, preservando a proporção do relógio, da projeção holográfica e da tipografia digital.
+
+<img width="720" height="1272" alt="image" src="https://github.com/user-attachments/assets/65335d48-48a2-4c8e-8e37-4861d5f94c74" />
 
 ---
 
@@ -96,20 +138,17 @@ Um destaque do desenvolvimento foi a decisão arquitetural de migrar de uma API 
 
 ## 📁 Estrutura de Arquivos
 
-```mermaid
-graph TD
-    A[ominitrix] --> B[img/]
-    B --> B1[quatrobracos.png]
-    B --> B2[chama.png]
-    B --> B3[fantasmatico.png...]
-    A --> C[index.html]
-    A --> D[style.css]
-    A --> E[script.js]
-
-    style C fill:#e34f26,stroke:#fff,stroke-width:2px,color:#fff
-    style D fill:#1572b6,stroke:#fff,stroke-width:2px,color:#fff
-    style E fill:#f7df1e,stroke:#333,stroke-width:2px,color:#000
-    style B fill:#4caf50,stroke:#fff,stroke-width:2px,color:#fff
+```text
+ominitrix/
+├── img/
+│   ├── chama.png
+│   ├── quatrobracos.png
+│   ├── fantasmatico.png
+│   └── ...              # Demais assets PNG com canal Alpha
+├── index.html           # Estrutura do relógio, visor e painel digital
+├── style.css            # Animações de holograma, neon e responsividade
+├── script.js            # Array de alienígenas e manipulação do DOM
+└── README.md
 ```
 
 ---
